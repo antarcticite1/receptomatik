@@ -58,6 +58,10 @@ public class MainActivity extends Activity {
         s.setDatabaseEnabled(true);
         s.setAllowFileAccess(false);
         s.setAllowContentAccess(false);
+        s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
+        s.setJavaScriptCanOpenWindowsAutomatically(false);
+        s.setSupportMultipleWindows(false);
+        WebView.setWebContentsDebuggingEnabled(false);
         s.setMediaPlaybackRequiresUserGesture(false);
         s.setTextZoom(100);
 
@@ -178,6 +182,7 @@ public class MainActivity extends Activity {
     private class Bridge {
         @JavascriptInterface
         public void copy(String text) {
+            if (text == null || text.length() > 100000) return;
             ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
             if (cm != null) {
                 cm.setPrimaryClip(ClipData.newPlainText("Список покупок", text));
@@ -186,6 +191,7 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public void scheduleTimer(double endAt, String label) {
+            if (!Double.isFinite(endAt) || endAt <= System.currentTimeMillis() || endAt > System.currentTimeMillis() + 7L * 86400000L || label == null || label.length() > 500) return;
             runOnUiThread(() -> {
                 if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
                     requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 1);
@@ -206,6 +212,7 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public void speak(String text) {
+            if (text == null || text.length() > 4000) return;
             runOnUiThread(() -> speakNow(text));
         }
 
@@ -219,6 +226,7 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public void share(String text) {
+            if (text == null || text.length() > 100000) return;
             runOnUiThread(() -> {
                 Intent send = new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text);
                 startActivity(Intent.createChooser(send, "Поделиться"));
@@ -235,6 +243,10 @@ public class MainActivity extends Activity {
                 }
             });
         }
+    }
+
+    private static boolean local(Uri uri) {
+        return "https".equals(uri.getScheme()) && HOST.equals(uri.getHost()) && uri.getPort() == -1 && uri.getUserInfo() == null;
     }
 
     private class Client extends WebViewClient {
@@ -256,20 +268,26 @@ public class MainActivity extends Activity {
         @Override
         public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
             Uri uri = request.getUrl();
-            if (!HOST.equals(uri.getHost())) {
-                return null;
+            if (!local(uri)) {
+                return new WebResourceResponse("text/plain", "utf-8", 403, "Forbidden", java.util.Collections.emptyMap(), new java.io.ByteArrayInputStream(new byte[0]));
             }
             String path = uri.getPath();
             if (path == null || path.isEmpty() || path.equals("/")) {
                 path = "/index.html";
             }
             path = path.substring(1);
-            String ext = path.contains(".") ? path.substring(path.lastIndexOf('.') + 1).toLowerCase() : "";
+            if (path.contains("..") || path.contains("\\")) {
+                return new WebResourceResponse("text/plain", "utf-8", 403, "Forbidden", java.util.Collections.emptyMap(), new java.io.ByteArrayInputStream(new byte[0]));
+            }
+            String ext = path.contains(".") ? path.substring(path.lastIndexOf('.') + 1).toLowerCase(Locale.ROOT) : "";
             String mime = types.containsKey(ext) ? types.get(ext) : "application/octet-stream";
             boolean text = mime.startsWith("text/") || mime.equals("application/json");
             try {
                 InputStream in = getAssets().open(path);
-                return new WebResourceResponse(mime, text ? "utf-8" : null, in);
+                Map<String, String> headers = new HashMap<>();
+                headers.put("X-Content-Type-Options", "nosniff");
+                headers.put("Content-Security-Policy", "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'");
+                return new WebResourceResponse(mime, text ? "utf-8" : null, 200, "OK", headers, in);
             } catch (IOException e) {
                 WebResourceResponse r = new WebResourceResponse("text/plain", "utf-8", null);
                 r.setStatusCodeAndReasonPhrase(404, "Not Found");
@@ -280,9 +298,10 @@ public class MainActivity extends Activity {
         @Override
         public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
             Uri uri = request.getUrl();
-            if (HOST.equals(uri.getHost())) {
-                return false;
+            if (local(uri)) {
+                return !request.isForMainFrame() || !"/index.html".equals(uri.getPath());
             }
+            if (!request.isForMainFrame() || !request.hasGesture() || !"https".equals(uri.getScheme())) return true;
             try {
                 startActivity(new Intent(Intent.ACTION_VIEW, uri));
             } catch (Exception ignored) {

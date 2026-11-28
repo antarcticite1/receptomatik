@@ -48,9 +48,25 @@
     speak: !!(saved && saved.speak),
     seen: saved && saved.seen || [],
     tab: saved && saved.tab || 'menu',
-    ingQuery: '', dishQuery: '', showRest: false,
+    ingQuery: '', dishQuery: '', showRest: false, quick: '',
   };
 
+  const themeSelect = $('themeSelect');
+  const mediaTheme = matchMedia('(prefers-color-scheme: light)');
+  let theme = 'dark';
+  try { theme = localStorage.getItem('cook-theme') || 'dark'; } catch {}
+  if (!['dark','light','system'].includes(theme)) theme = 'dark';
+  function applyTheme() {
+    const light = theme === 'light' || (theme === 'system' && mediaTheme.matches);
+    document.documentElement.dataset.theme = light ? 'light' : 'dark';
+    document.querySelector('meta[name="theme-color"]').content = light ? '#faf6ef' : '#141118';
+    themeSelect.value = theme;
+  }
+  themeSelect.addEventListener('change', () => { theme = themeSelect.value; try { localStorage.setItem('cook-theme', theme); } catch {} applyTheme(); });
+  if (mediaTheme.addEventListener) mediaTheme.addEventListener('change', applyTheme); else mediaTheme.addListener(applyTheme);
+  applyTheme();
+  const quicks = [['','Все подборки'],['fast','До 15 мин'],['easy','Легко'],['few','До 5 продуктов'],['ready','Всё есть'],['budget','Бюджетные']];
+  $('quickPicks').addEventListener('click', e => { const b = e.target.closest('[data-quick]'); if (!b) return; state.quick = b.dataset.quick; state.showRest = true; renderResults(); });
   const RB = Object.fromEntries(R.map(r => [r.id, r]));
   for (const k of Object.keys(state.shop)) {
     const it = state.shop[k];
@@ -66,6 +82,10 @@
     clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
   }
 
+  const budgetStaples = new Set('potato onion carrot garlic cabbage beet egg flour rice semolina buckwheat oats pasta bread lentils greenlentils beans chickpeas salt pepper oil sugar water bayleaf bakingpowder vinegar tomatopaste'.split(' '));
+  function isBudget(r) {
+    return r.ing.filter(row => !parse(row).opt).every(row => budgetStaples.has(parse(row).key));
+  }
   function analyze(r) {
     const req = new Set();
     for (const row of r.ing) {
@@ -77,7 +97,7 @@
     const missing = keys.filter(k => !state.have.has(k));
     return { total: keys.length, have: keys.length - missing.length, missing };
   }
-  const FISH = ['herring', 'fish', 'shrimp', 'fishsauce'];
+  const FISH = ['herring', 'fish', 'shrimp', 'fishsauce', 'tuna'];
   const DIETS = [
     ['meat', 'Без мяса', new Set(Object.keys(P).filter(k => P[k][1] === 'Мясо и рыба' && !FISH.includes(k)))],
     ['fish', 'Без рыбы и морепродуктов', new Set(FISH)],
@@ -200,7 +220,7 @@
   }, true);
 
   function card(r, a) {
-    const dots = Array.from({ length: a.total }, (_, i) => `<i${i >= a.have ? ' class="no"' : ''}></i>`).join('');
+    const percent = a.total ? Math.round(100 * a.have / a.total) : 100;
     const miss = a.missing.map(k => P[k][0].toLowerCase());
     return `<article class="card" data-id="${r.id}">
       <button type="button" class="fav" data-fav="${r.id}" aria-pressed="${state.fav.has(r.id)}" aria-label="Избранное: ${esc(r.name)}">${icon('heart')}</button>
@@ -208,7 +228,7 @@
         <div class="photo">${photoHTML(r)}${a.missing.length ? '' : '<span class="stamp">всё есть</span>'}</div>
         <div class="cmeta mono"><span>${fmtTime(r.time)}</span><span>${esc(r.cuisine.toLowerCase())}</span></div>
         <h3>${esc(r.name)}</h3>
-        <div class="tally"><span class="dots" aria-hidden="true">${dots}</span><span class="mono">${a.have}/${a.total}</span></div>
+        <div class="tally"><span class="matchbar" aria-hidden="true"><i style="width:${percent}%"></i></span><span class="mono">${percent}% · ${a.have}/${a.total}</span></div>
         ${a.missing.length ? `<div class="miss"><b>купить</b> ${esc(miss.join(', '))}</div>` : ''}
       </button>
     </article>`;
@@ -225,12 +245,22 @@
       (!state.time || r.time <= state.time) &&
       (!state.diff || r.diff === state.diff) &&
       fitsDiet(r) &&
+      (state.quick !== 'fast' || r.time <= 15) &&
+      (state.quick !== 'easy' || r.diff === 1) &&
+      (state.quick !== 'few' || analyze(r).total <= 5) &&
+      (state.quick !== 'ready' || !analyze(r).missing.length) &&
+      (state.quick !== 'budget' || isBudget(r)) &&
       (!q || r.name.toLowerCase().includes(q) || r.ing.some(row => P[parse(row).key][0].toLowerCase().includes(q)))
     ).map(r => ({ r, a: analyze(r) }))
       .sort((x, y) => x.a.missing.length - y.a.missing.length || (y.a.have / (y.a.total || 1)) - (x.a.have / (x.a.total || 1)) || x.r.time - y.r.time);
   }
   function renderResults() {
     const list = filtered();
+    $('quickPicks').innerHTML = quicks.map(([id,label]) => `<button type="button" data-quick="${id}" aria-pressed="${state.quick === id}">${label}</button>`).join('');
+    const best = list.length ? list.filter(x => x.a.missing.length === list[0].a.missing.length) : [];
+    const day = Number(today().replace(/-/g,''));
+    const pick = best[day % best.length];
+    $('daily').innerHTML = pick && !state.dishQuery.trim() ? `<div class="daily"><div class="shead"><h2>Блюдо дня</h2></div>${card(pick.r,pick.a)}</div>` : '';
     const ready = list.filter(x => !x.a.missing.length);
     const near = list.filter(x => x.a.missing.length > 0 && x.a.missing.length <= 2);
     const rest = list.filter(x => x.a.missing.length > 2);
@@ -255,6 +285,7 @@
     const c = e.target.closest('.card-open'); if (c) openRecipe(c.closest('.card').dataset.id);
   }
   $('results').addEventListener('click', onCardsClick);
+  $('daily').addEventListener('click', onCardsClick);
   $('favList').addEventListener('click', onCardsClick);
 
   function toggleFav(id) {
@@ -354,12 +385,13 @@
   const stepPhoto = (id, i) => SP[id] && SP[id][i + 1] || '';
   function photoCredit(id) {
     const p = PHOTOS[id], c = CREDITS[id];
+    if (p && p.generated) return '<p class="credit">Изображение создано ИИ (иллюстрация блюда)</p>';
     if (c) {
       const author = c.file ? `<a href="${esc(c.file)}" target="_blank" rel="noopener">${esc(c.author)}</a>` : esc(c.author);
       const lic = c.licenseUrl ? `<a href="${esc(c.licenseUrl)}" target="_blank" rel="noopener">${esc(c.license)}</a>` : esc(c.license);
       return `<p class="credit">Фото: ${author} · ${lic} · Викисклад</p>`;
     }
-    return p && p.page ? `<p class="credit">Фото: <a href="${esc(p.page)}" target="_blank" rel="noopener">из статьи Википедии</a></p>` : '';
+    return p && p.page ? `<p class="credit">Источник для проверки: <a href="${esc(p.page)}" target="_blank" rel="noopener">статья Википедии</a> (автор и лицензия файла не подтверждены)</p>` : '';
   }
   function drawRecipe() {
     const r = current, k = servings / r.serv, a = analyze(r), p = PHOTOS[r.id];

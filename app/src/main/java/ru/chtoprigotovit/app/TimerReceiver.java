@@ -111,7 +111,7 @@ public class TimerReceiver extends BroadcastReceiver {
                 .setChronometerCountDown(true)
                 .setOngoing(true)
                 .setOnlyAlertOnce(true)
-                .setCategory(Notification.CATEGORY_STOPWATCH)
+                .setCategory(Build.VERSION.SDK_INT >= 31 ? Notification.CATEGORY_STOPWATCH : Notification.CATEGORY_STATUS)
                 .setContentIntent(openApp(context))
                 .addAction(new Notification.Action.Builder(null, "Остановить", broadcast(context, ACTION_STOP, 2)).build())
                 .build();

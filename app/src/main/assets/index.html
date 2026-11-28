@@ -6,9 +6,6 @@
 <meta name="theme-color" content="#141118">
 <title>Что приготовить?</title>
 <link rel="stylesheet" href="css/fonts.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
@@ -18,9 +15,9 @@
       <div class="kicker" id="kicker"></div>
       <h1 id="title"></h1>
     </div>
-    <button type="button" class="measure-btn" id="measuresBtn" aria-label="Сколько граммов в ложке">
+    <div class="header-tools"><select id="themeSelect" aria-label="Тема оформления"><option value="system">Системная</option><option value="dark">Тёмная</option><option value="light">Светлая</option></select><button type="button" class="measure-btn" id="measuresBtn" aria-label="Сколько граммов в ложке">
       <span class="ico" data-icon="spoon"></span><span>граммы<br>в ложке</span>
-    </button>
+    </button></div>
   </header>
 
   <main>
@@ -31,8 +28,10 @@
         <button type="button" class="filter-btn" id="filtersBtn"><span class="ico" data-icon="filter"></span>Фильтры<b id="filterCount" hidden></b></button>
       </div>
       <div class="meals" id="meals" role="group" aria-label="Приём пищи"></div>
+      <div id="quickPicks" class="meals" aria-label="Быстрые подборки"></div>
+      <div id="daily"></div>
       <div id="results"></div>
-      <p class="credit">Фотографии блюд — с Викисклада, под свободными лицензиями. Автор и лицензия указаны в каждом рецепте.</p>
+      <p class="credit">Изображения блюд созданы с помощью ИИ.</p>
     </section>
 
     <section class="view" id="view-fridge" hidden>

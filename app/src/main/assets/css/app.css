@@ -10,9 +10,9 @@
   --plum-fill: #7a52d6;
   --plum-hover: #8b64e6;
   --amber: #e9a65c;
-  --f-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-  --f-body: "Manrope", "Segoe UI", Roboto, system-ui, sans-serif;
-  --f-mono: "IBM Plex Mono", "Roboto Mono", Consolas, ui-monospace, monospace;
+  --f-display: "Noto Serif", Georgia, "Times New Roman", serif;
+  --f-body: "Noto Sans", "Segoe UI", Roboto, system-ui, sans-serif;
+  --f-mono: "Noto Sans Mono", "Roboto Mono", Consolas, ui-monospace, monospace;
   --tabbar: 64px;
   color-scheme: dark;
 }
@@ -380,3 +380,10 @@ dialog::backdrop { background: rgb(10 7 14 / .72); }
 .dayopt:active { border-color: var(--plum); }
 .picklist { display: grid; margin-top: 12px; }
 .pick { padding: 8px 0; border-top: 1px dashed var(--s3); }
+
+:root[data-theme="light"] { --bg:#faf6ef; --s1:#fff; --s2:#f4ede5; --s3:#e9dfe8; --line:#d8cbd5; --ink:#302633; --muted:#6e6072; --plum:#69466f; --plum-fill:#69466f; --plum-hover:#795781; --amber:#9c4c23; color-scheme:light; }
+.header-tools { display:flex; flex-direction:column; align-items:flex-end; gap:8px; }
+#themeSelect { max-width:120px; background:var(--s2); color:var(--ink); border:1px solid var(--line); border-radius:10px; padding:5px; font:12px var(--f-body); }
+.matchbar { flex:1; min-width:24px; height:7px; background:var(--s3); border-radius:8px; overflow:hidden; }
+.matchbar i { display:block; height:100%; background:var(--plum); border-radius:8px; }
+.daily { margin:12px 0 22px; } .daily .card { max-width:560px; } .daily .photo { aspect-ratio: 2/1; } .daily .photo img { width:100%; height:100%; object-fit:cover; }

@@ -43,6 +43,6 @@ android {
     }
 
     androidResources {
-        noCompress += ['jpg', 'png', 'woff2']
+        noCompress += ['jpg', 'png', 'webp', 'woff2']
     }
 }
