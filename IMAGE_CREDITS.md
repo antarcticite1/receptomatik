@@ -1,41 +1,41 @@
 # Изображения блюд
 
-Иллюстрации созданы с помощью генерации изображений OpenAI. Первые 32 изображения вырезаны из двух сгенерированных мозаик. Остальные изображения сгенерированы отдельно для соответствующих рецептов. Все файлы сохранены в WebP.
+Все 200 иллюстраций созданы с помощью генерации изображений OpenAI. Для шакшуки использован ранее выбранный кадр. Остальные 199 кадров созданы для этого обновления. Изображения обрезаны до квадрата и сохранены в WebP.
 
 | Рецепт | Файл | Происхождение |
 |---|---|---|
-| Борщ | `images/borsch.webp` | Фрагмент мозаики OpenAI |
-| Щи из свежей капусты | `images/shchi.webp` | Фрагмент мозаики OpenAI |
-| Окрошка на кефире | `images/okroshka.webp` | Фрагмент мозаики OpenAI |
-| Сырники | `images/syrniki.webp` | Фрагмент мозаики OpenAI |
-| Блины на молоке | `images/bliny.webp` | Фрагмент мозаики OpenAI |
-| Оливье | `images/olivier.webp` | Фрагмент мозаики OpenAI |
-| Бефстроганов | `images/stroganoff.webp` | Фрагмент мозаики OpenAI |
-| Домашние пельмени | `images/pelmeni.webp` | Фрагмент мозаики OpenAI |
-| Домашние котлеты | `images/kotlety.webp` | Фрагмент мозаики OpenAI |
-| Медовик | `images/medovik.webp` | Фрагмент мозаики OpenAI |
-| Гречка по-купечески | `images/grechka.webp` | Фрагмент мозаики OpenAI |
-| Овсяная каша на молоке | `images/ovsyanka.webp` | Фрагмент мозаики OpenAI |
-| Вареники с картошкой | `images/varenyky.webp` | Фрагмент мозаики OpenAI |
-| Драники | `images/draniki.webp` | Фрагмент мозаики OpenAI |
-| Пибимпап | `images/bibimbap.webp` | Фрагмент мозаики OpenAI |
-| Пульгоги | `images/bulgogi.webp` | Фрагмент мозаики OpenAI |
-| Кимчи-чиге | `images/kimchijjigae.webp` | Фрагмент мозаики OpenAI |
-| Чапчхэ | `images/japchae.webp` | Фрагмент мозаики OpenAI |
-| Керан мари | `images/gyeranmari.webp` | Фрагмент мозаики OpenAI |
-| Морковь по-корейски | `images/morkovcha.webp` | Фрагмент мозаики OpenAI |
-| Курица гунбао | `images/kungpao.webp` | Фрагмент мозаики OpenAI |
-| Мапо тофу | `images/mapotofu.webp` | Фрагмент мозаики OpenAI |
-| Жареный рис с яйцом | `images/friedrice.webp` | Фрагмент мозаики OpenAI |
-| Помидоры с яйцом по-китайски | `images/tomatoegg.webp` | Фрагмент мозаики OpenAI |
-| Свинина в кисло-сладком соусе | `images/sweetsour.webp` | Фрагмент мозаики OpenAI |
-| Кисло-острый суп | `images/hotsour.webp` | Фрагмент мозаики OpenAI |
-| Рисовая каша конджи | `images/congee.webp` | Фрагмент мозаики OpenAI |
-| Мисо-суп | `images/miso.webp` | Фрагмент мозаики OpenAI |
-| Оякодон | `images/oyakodon.webp` | Фрагмент мозаики OpenAI |
-| Курица терияки | `images/teriyaki.webp` | Фрагмент мозаики OpenAI |
-| Окономияки | `images/okonomiyaki.webp` | Фрагмент мозаики OpenAI |
-| Паста карбонара | `images/carbonara.webp` | Фрагмент мозаики OpenAI |
+| Борщ | `images/borsch.webp` | Индивидуальная генерация OpenAI |
+| Щи из свежей капусты | `images/shchi.webp` | Индивидуальная генерация OpenAI |
+| Окрошка на кефире | `images/okroshka.webp` | Индивидуальная генерация OpenAI |
+| Сырники | `images/syrniki.webp` | Индивидуальная генерация OpenAI |
+| Блины на молоке | `images/bliny.webp` | Индивидуальная генерация OpenAI |
+| Оливье | `images/olivier.webp` | Индивидуальная генерация OpenAI |
+| Бефстроганов | `images/stroganoff.webp` | Индивидуальная генерация OpenAI |
+| Домашние пельмени | `images/pelmeni.webp` | Индивидуальная генерация OpenAI |
+| Домашние котлеты | `images/kotlety.webp` | Индивидуальная генерация OpenAI |
+| Медовик | `images/medovik.webp` | Индивидуальная генерация OpenAI |
+| Гречка по-купечески | `images/grechka.webp` | Индивидуальная генерация OpenAI |
+| Овсяная каша на молоке | `images/ovsyanka.webp` | Индивидуальная генерация OpenAI |
+| Вареники с картошкой | `images/varenyky.webp` | Индивидуальная генерация OpenAI |
+| Драники | `images/draniki.webp` | Индивидуальная генерация OpenAI |
+| Пибимпап | `images/bibimbap.webp` | Индивидуальная генерация OpenAI |
+| Пульгоги | `images/bulgogi.webp` | Индивидуальная генерация OpenAI |
+| Кимчи-чиге | `images/kimchijjigae.webp` | Индивидуальная генерация OpenAI |
+| Чапчхэ | `images/japchae.webp` | Индивидуальная генерация OpenAI |
+| Керан мари | `images/gyeranmari.webp` | Индивидуальная генерация OpenAI |
+| Морковь по-корейски | `images/morkovcha.webp` | Индивидуальная генерация OpenAI |
+| Курица гунбао | `images/kungpao.webp` | Индивидуальная генерация OpenAI |
+| Мапо тофу | `images/mapotofu.webp` | Индивидуальная генерация OpenAI |
+| Жареный рис с яйцом | `images/friedrice.webp` | Индивидуальная генерация OpenAI |
+| Помидоры с яйцом по-китайски | `images/tomatoegg.webp` | Индивидуальная генерация OpenAI |
+| Свинина в кисло-сладком соусе | `images/sweetsour.webp` | Индивидуальная генерация OpenAI |
+| Кисло-острый суп | `images/hotsour.webp` | Индивидуальная генерация OpenAI |
+| Рисовая каша конджи | `images/congee.webp` | Индивидуальная генерация OpenAI |
+| Мисо-суп | `images/miso.webp` | Индивидуальная генерация OpenAI |
+| Оякодон | `images/oyakodon.webp` | Индивидуальная генерация OpenAI |
+| Курица терияки | `images/teriyaki.webp` | Индивидуальная генерация OpenAI |
+| Окономияки | `images/okonomiyaki.webp` | Индивидуальная генерация OpenAI |
+| Паста карбонара | `images/carbonara.webp` | Индивидуальная генерация OpenAI |
 | Лазанья болоньезе | `images/lasagna.webp` | Индивидуальная генерация OpenAI |
 | Ризотто с грибами | `images/risotto.webp` | Индивидуальная генерация OpenAI |
 | Фриттата с овощами | `images/frittata.webp` | Индивидуальная генерация OpenAI |
@@ -65,7 +65,7 @@
 | Баттер чикен | `images/butterchicken.webp` | Индивидуальная генерация OpenAI |
 | Дал из красной чечевицы | `images/dal.webp` | Индивидуальная генерация OpenAI |
 | Чана масала | `images/chana.webp` | Индивидуальная генерация OpenAI |
-| Шакшука | `images/shakshuka.webp` | Индивидуальная генерация OpenAI |
+| Шакшука | `images/shakshuka.webp` | Ранее выбранная иллюстрация OpenAI |
 | Мерджимек — турецкий чечевичный суп | `images/lentilsoup.webp` | Индивидуальная генерация OpenAI |
 | Винегрет | `images/vinegret.webp` | Индивидуальная генерация OpenAI |
 | Голубцы | `images/golubtsy.webp` | Индивидуальная генерация OpenAI |
