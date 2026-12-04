@@ -1,0 +1,14 @@
+.gradle/
+build/
+app/build/
+local.properties
+.idea/
+*.iml
+
+*.jks
+*.keystore
+*.p12
+*.pfx
+.env
+.env.*
+!.env.example
