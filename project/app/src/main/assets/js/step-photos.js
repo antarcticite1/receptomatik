@@ -1,1 +1,0 @@
-window.STEP_PHOTOS = {};
